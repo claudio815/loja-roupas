@@ -9,7 +9,6 @@ import streamlit as st
 # ==============================================================================
 st.set_page_config(
     page_title="Controle de Loja - Pedidos & Estoque",
-    page_icon="👗",
     layout="centered",  # 'centered' fica excelente em telas verticais de smartphone
     initial_sidebar_state="collapsed",
 )
@@ -127,7 +126,7 @@ if "carrinho" not in st.session_state:
 
 # Tela de Login caso não esteja autenticado
 if st.session_state.usuario_logado is None:
-  st.title("👗 Gestão da Loja")
+  st.title("Gestão da Loja")
   st.subheader("Acesso Restrito")
 
   with st.form("form_login"):
@@ -159,7 +158,7 @@ if st.session_state.usuario_logado is None:
 # ==============================================================================
 col_titulo, col_sair = st.columns([3, 1])
 with col_titulo:
-  st.markdown(f"### 👗 Olá, {st.session_state.usuario_logado['nome_exibicao']}")
+  st.markdown(f"###Olá, {st.session_state.usuario_logado['nome_exibicao']}")
 with col_sair:
   if st.button("Sair", use_container_width=True):
     st.session_state.usuario_logado = None
@@ -193,10 +192,10 @@ if not produtos_baixos.empty:
 
 # Navegação por abas (funciona muito bem no toque do celular)
 aba_resumo, aba_novo_pedido, aba_pedidos, aba_produtos = st.tabs([
-    "📊 Resumo Mês",
-    "🛒 Novo Pedido",
-    "📦 Pedidos",
-    "👕 Produtos",
+    " Resumo Mês",
+    " Novo Pedido",
+    " Pedidos",
+    " Produtos",
 ])
 
 
@@ -357,7 +356,7 @@ with aba_novo_pedido:
             f"• **{item['quantidade']}x** {item['descricao']} — R$"
             f" {subtotal:.2f}"
         )
-        if c2.button("❌", key=f"rem_{idx}"):
+        if c2.button(key=f"rem_{idx}"):
           st.session_state.carrinho.pop(idx)
           st.rerun()
 
@@ -378,7 +377,7 @@ with aba_novo_pedido:
             ],
         )
         finalizar = st.form_submit_button(
-            "✅ Confirmar Pedido e Baixar Estoque", use_container_width=True
+            "Confirmar Pedido e Baixar Estoque", use_container_width=True
         )
 
         if finalizar:
@@ -507,7 +506,7 @@ with aba_produtos:
     )
 
     cadastrar = st.form_submit_button(
-        "💾 Salvar Produto", use_container_width=True
+        " Salvar Produto", use_container_width=True
     )
 
     if cadastrar:
@@ -555,7 +554,7 @@ with aba_produtos:
           if prod["foto_path"] and os.path.exists(prod["foto_path"]):
             st.image(prod["foto_path"], use_container_width=True)
           else:
-            st.markdown("📷 *Sem foto*")
+            st.markdown(" *Sem foto*")
 
         with col_info:
           st.markdown(f"**{prod['nome']}**")
@@ -567,7 +566,7 @@ with aba_produtos:
 
           # Botões rápidos para repor estoque quando chegar mercadoria nova
           b1, b2 = st.columns(2)
-          if b1.button("➕ Repor +1", key=f"add1_{prod['id']}"):
+          if b1.button("Repor +1", key=f"add1_{prod['id']}"):
             cursor = conn.cursor()
             cursor.execute(
                 "UPDATE produtos SET estoque = estoque + 1 WHERE id = ?",
@@ -575,7 +574,7 @@ with aba_produtos:
             )
             conn.commit()
             st.rerun()
-          if b2.button("➕ Repor +5", key=f"add5_{prod['id']}"):
+          if b2.button("Repor +5", key=f"add5_{prod['id']}"):
             cursor = conn.cursor()
             cursor.execute(
                 "UPDATE produtos SET estoque = estoque + 5 WHERE id = ?",
