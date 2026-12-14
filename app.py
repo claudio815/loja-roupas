@@ -158,7 +158,7 @@ if st.session_state.usuario_logado is None:
 # ==============================================================================
 col_titulo, col_sair = st.columns([3, 1])
 with col_titulo:
-  st.markdown(f"###Olá, {st.session_state.usuario_logado['nome_exibicao']}")
+  st.markdown(f" Olá, {st.session_state.usuario_logado['nome_exibicao']}")
 with col_sair:
   if st.button("Sair", use_container_width=True):
     st.session_state.usuario_logado = None
@@ -175,7 +175,7 @@ conn.close()
 
 if not produtos_baixos.empty:
   with st.expander(
-      f"⚠️ ALERTA: {len(produtos_baixos)} produto(s) com estoque baixo ou"
+      f"ALERTA: {len(produtos_baixos)} produto(s) com estoque baixo ou"
       " zerado!",
       expanded=False,
   ):
@@ -237,7 +237,7 @@ with aba_resumo:
   m2.metric("Pedidos Pendentes", f"{qtd_pendentes} pedido(s)")
 
   st.divider()
-  st.markdown("#### 🏆 Produtos Mais Vendidos (Mês Atual)")
+  st.markdown("Produtos Mais Vendidos (Mês Atual)")
   df_mais_vendidos = pd.read_sql_query(
       """
         SELECT
